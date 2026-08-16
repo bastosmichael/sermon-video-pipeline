@@ -1195,10 +1195,13 @@ def write_concat_list(clips: List[Tuple[Path, float]], list_path: Path) -> None:
 
 
 def has_videotoolbox() -> bool:
-    r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True
-    )
-    return "h264_videotoolbox" in r.stdout
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True
+        )
+    except FileNotFoundError:
+        return False
+    return "h264_videotoolbox" in (r.stdout or "")
 
 
 def encode_concat(

@@ -140,12 +140,15 @@ def probe_video(path: Path) -> Tuple[int, int, float]:
 
 
 def has_videotoolbox() -> bool:
-    r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-encoders"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-encoders"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError:
+        return False
     return "h264_videotoolbox" in (r.stdout or "")
 
 
